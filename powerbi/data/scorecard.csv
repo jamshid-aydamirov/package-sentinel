@@ -1,0 +1,63 @@
+signal,bucket_name,points
+similar_account,several bad packages,105
+name_theme,very high,98
+similar_account,one bad package,98
+first_version,9 or higher,90
+account_record,had a bad package,84
+name_theme,high,63
+files,source only,60
+lookalike,"of a top 1,000 package",51
+name_theme,raised,38
+files,wheel only,34
+early_releases,3 or more,34
+account_age,under 1 hour,28
+account_age,under 1 day,25
+lookalike,of a popular package,24
+early_releases,2,22
+packages_in_24h,3 to 4,22
+packages_in_24h,5 to 9,22
+name_theme,slightly raised,21
+first_version,0.0.0,21
+name_words,1,20
+packages_in_24h,10 to 29,20
+packages_in_24h,30 or more,17
+packages_in_24h,2,15
+name_digits,yes,15
+account_digits,yes,14
+first_version,1.0.0,13
+first_version,0.0.1,11
+account_age,under 1 week,9
+first_version,other,9
+first_version,0.1,8
+first_version,1.0,7
+name_length,13 to 20,6
+account_age,under 1 month,5
+first_version,a date,4
+name_history,used before,3
+earlier_packages,10 or more,3
+earlier_packages,none,0
+name_digits,no,0
+account_record,clean,0
+name_history,new,0
+lookalike,no,0
+similar_account,none,-1
+name_length,over 20,-1
+earlier_packages,3 to 9,-2
+early_releases,1,-2
+name_length,6 to 12,-2
+earlier_packages,1 to 2,-2
+files,source and wheel,-2
+account_digits,no,-2
+name_theme,normal,-4
+packages_in_24h,1,-7
+name_words,2 to 3,-11
+name_words,4 or more,-12
+packages_in_24h,organisation,-12
+first_version,0.1.0,-17
+name_length,up to 5,-19
+account_age,under 1 year,-24
+earlier_packages,organisation,-29
+files,compiled,-30
+account_age,organisation,-32
+account_age,1 to 3 years,-37
+account_age,over 3 years,-46
