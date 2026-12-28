@@ -1,0 +1,23 @@
+relationship Daily_date
+	fromColumn: Daily.date
+	toColumn: Calendar.Date
+
+relationship UnseenTest_month
+	fromColumn: UnseenTest.month
+	toColumn: Calendar.Date
+
+relationship BadPackages_date
+	fromColumn: BadPackages.date
+	toColumn: Calendar.Date
+
+relationship Daily_band
+	fromColumn: Daily.band
+	toColumn: Band.Band
+
+relationship UnseenTest_band
+	fromColumn: UnseenTest.band
+	toColumn: Band.Band
+
+relationship BadPackages_band_at_the_time
+	fromColumn: BadPackages.band_at_the_time
+	toColumn: Band.Band

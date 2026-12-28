@@ -1,0 +1,11 @@
+# ClickHouse also speaks the MySQL protocol, so Grafana needs no extra plugin.
+apiVersion: 1
+datasources:
+  - name: ClickHouse
+    uid: clickhouse
+    type: mysql
+    url: clickhouse:9004
+    user: dashboard
+    isDefault: true
+    jsonData: { database: marts }
+    secureJsonData: { password: $DASHBOARD_PASSWORD }

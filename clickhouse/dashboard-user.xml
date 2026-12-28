@@ -1,0 +1,22 @@
+<!-- A read-only account for Grafana. It can see finished tables and nothing else. -->
+<clickhouse>
+    <profiles>
+        <dashboard>
+            <readonly>2</readonly>
+            <max_execution_time>30</max_execution_time>
+        </dashboard>
+    </profiles>
+    <users>
+        <dashboard>
+            <password from_env="DASHBOARD_PASSWORD"/>
+            <networks><ip>::/0</ip></networks>
+            <profile>dashboard</profile>
+            <quota>default</quota>
+            <grants>
+                <query>GRANT SELECT ON marts.*</query>
+                <query>GRANT SELECT ON raw.release_snapshots</query>
+                <query>GRANT SELECT ON ops.quality_results</query>
+            </grants>
+        </dashboard>
+    </users>
+</clickhouse>

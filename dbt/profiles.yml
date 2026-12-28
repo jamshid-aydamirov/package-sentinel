@@ -1,0 +1,12 @@
+package_sentinel:
+  target: main
+  outputs:
+    main:
+      type: clickhouse
+      driver: http
+      schema: sentinel
+      host: "{{ env_var('CLICKHOUSE_HOST', 'localhost') }}"
+      port: 8123
+      user: "{{ env_var('CLICKHOUSE_USER') }}"
+      password: "{{ env_var('CLICKHOUSE_PASSWORD') }}"
+      threads: 2

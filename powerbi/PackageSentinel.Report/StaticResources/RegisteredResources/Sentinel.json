@@ -1,0 +1,24 @@
+{
+  "name": "Sentinel",
+  "dataColors": [
+    "#2A78D6",
+    "#D03B3B",
+    "#1BAF7A",
+    "#EDA100",
+    "#4A3AA7",
+    "#B5B4AE"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0B0B0B",
+  "tableAccent": "#2A78D6",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#52514E"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0B0B0B"
+    }
+  }
+}

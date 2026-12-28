@@ -1,0 +1,52 @@
+table BadPackages
+
+	column package
+		dataType: string
+		summarizeBy: none
+		sourceColumn: package
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: date
+
+	column score
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: score
+
+	column band_at_the_time
+		dataType: string
+		summarizeBy: none
+		sourceColumn: band_at_the_time
+
+	column reasons
+		dataType: string
+		summarizeBy: none
+		sourceColumn: reasons
+
+	column outcome
+		dataType: string
+		summarizeBy: none
+		sourceColumn: outcome
+
+	column hours_online
+		dataType: double
+		summarizeBy: none
+		sourceColumn: hours_online
+
+	column imitates
+		dataType: string
+		summarizeBy: none
+		sourceColumn: imitates
+
+	partition BadPackages = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\confirmed_bad.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"package", type text}, {"date", type date}, {"score", Int64.Type}, {"band_at_the_time", type text}, {"reasons", type text}, {"outcome", type text}, {"hours_online", type number}, {"imitates", type text}}, "en-US")
+				in
+					Typed

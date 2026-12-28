@@ -1,0 +1,11 @@
+# Keeps the core pipeline within about 3 GB, for a PC with 8 GB of memory:
+#   docker compose -f docker-compose.yml -f docker-compose.small.yml up -d
+services:
+  kafka: { mem_limit: 700m }
+  clickhouse:
+    mem_limit: 1500m
+    volumes:
+      - ./clickhouse/low-memory.xml:/etc/clickhouse-server/config.d/low-memory.xml:ro
+      - ./clickhouse/low-memory-users.xml:/etc/clickhouse-server/users.d/low-memory.xml:ro
+  collector: { mem_limit: 700m }
+  sink: { mem_limit: 200m }

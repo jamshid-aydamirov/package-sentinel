@@ -1,0 +1,44 @@
+table Metrics
+
+	measure 'New packages' = SUM(Daily[new_packages])
+		formatString: #,0
+
+	measure 'Bad packages' = SUM(Daily[bad_packages])
+		formatString: #,0
+
+	measure 'Bad share' = DIVIDE([Bad packages], [New packages])
+		formatString: 0.0%
+
+	measure 'Median hours online' = MEDIAN(BadPackages[hours_online])
+		formatString: #,0.0
+
+	measure 'Online over a day' = DIVIDE(CALCULATE(COUNTROWS(BadPackages), BadPackages[hours_online] >= 24), CALCULATE(COUNTROWS(BadPackages), NOT ISBLANK(BadPackages[hours_online])))
+		formatString: 0%
+
+	measure 'Tested packages' = SUM(UnseenTest[packages])
+		formatString: #,0
+
+	measure 'Really bad' = SUM(UnseenTest[bad_packages])
+		formatString: #,0
+
+	measure 'Hit rate' = DIVIDE([Really bad], [Tested packages])
+		formatString: 0.0%
+
+	measure 'Account hit rate' = DIVIDE(SUM(UnseenTest[bad_accounts]), SUM(UnseenTest[accounts]))
+		formatString: 0.0%
+
+	measure 'Share of all bad found' = DIVIDE([Really bad], CALCULATE([Really bad], REMOVEFILTERS(Band)))
+		formatString: 0.0%
+
+	measure 'Points' = SUM(Scorecard[points])
+		formatString: #,0
+
+	column Hidden
+		dataType: string
+		isHidden
+		isNameInferred
+		sourceColumn: [Hidden]
+
+	partition Metrics = calculated
+		mode: import
+		source = ROW("Hidden", "")

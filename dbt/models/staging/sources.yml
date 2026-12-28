@@ -1,0 +1,10 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: pypi_events
+      - name: release_snapshots
+      - name: project_status
+      - name: malicious_packages
+      - name: popular_packages

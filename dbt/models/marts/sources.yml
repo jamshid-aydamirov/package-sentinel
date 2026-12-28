@@ -1,0 +1,11 @@
+version: 2
+sources:
+  - name: ml
+    schema: ml
+    tables:
+      - name: walk_forward
+        description: Scores given to 2026 packages by scorecards that had never seen them.
+      - name: scorecard
+        description: Points for every bucket, learned by "sentinel train".
+      - name: bands
+        description: The lowest score of each band.

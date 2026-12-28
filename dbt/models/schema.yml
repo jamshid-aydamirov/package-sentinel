@@ -1,0 +1,37 @@
+version: 2
+models:
+  - name: stg_events
+    description: One activity log from PyPI's history and our own live captures.
+    columns:
+      - { name: project, tests: [not_null] }
+      - { name: serial, tests: [not_null] }
+  - name: int_launches
+    description: One row per registration of a name. A removed name can be registered again.
+    columns:
+      - { name: created_serial, tests: [unique, not_null] }
+  - name: int_labels
+    description: What became known later. Never used as an input to the score.
+    columns:
+      - { name: created_serial, tests: [unique, not_null] }
+  - name: int_signals
+    description: Fifteen named buckets per package, taken 10 minutes after its first upload.
+    columns:
+      - { name: created_serial, tests: [unique, not_null] }
+  - name: fct_package_risk
+    description: Every new package with its score, band and reasons.
+    columns:
+      - { name: created_serial, tests: [unique, not_null] }
+      - name: band
+        tests: [{ accepted_values: { arguments: { values: [critical, high, elevated, low] } } }]
+  - name: dim_project
+    description: Every project ever seen on PyPI, for checking a company's own package list.
+    columns:
+      - { name: project, tests: [unique, not_null] }
+  - name: fct_detection_quality
+    description: Results on months the scorecard had not seen.
+  - name: fct_monthly
+    description: Trend of new and bad packages.
+    columns:
+      - { name: month, tests: [unique, not_null] }
+  - name: fct_campaigns
+    description: Groups of bad packages from one account or from accounts with the same letters.

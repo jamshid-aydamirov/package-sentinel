@@ -1,0 +1,186 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "explorer05",
+  "position": {
+    "x": 288,
+    "y": 104,
+    "z": 5,
+    "width": 960,
+    "height": 588,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BadPackages"
+                    }
+                  },
+                  "Property": "date"
+                }
+              },
+              "queryRef": "BadPackages.date",
+              "nativeQueryRef": "First published",
+              "displayName": "First published"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BadPackages"
+                    }
+                  },
+                  "Property": "package"
+                }
+              },
+              "queryRef": "BadPackages.package",
+              "nativeQueryRef": "Package",
+              "displayName": "Package"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BadPackages"
+                    }
+                  },
+                  "Property": "score"
+                }
+              },
+              "queryRef": "BadPackages.score",
+              "nativeQueryRef": "Score",
+              "displayName": "Score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BadPackages"
+                    }
+                  },
+                  "Property": "outcome"
+                }
+              },
+              "queryRef": "BadPackages.outcome",
+              "nativeQueryRef": "Outcome",
+              "displayName": "Outcome"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BadPackages"
+                    }
+                  },
+                  "Property": "hours_online"
+                }
+              },
+              "queryRef": "BadPackages.hours_online",
+              "nativeQueryRef": "Hours online",
+              "displayName": "Hours online"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BadPackages"
+                    }
+                  },
+                  "Property": "reasons"
+                }
+              },
+              "queryRef": "BadPackages.reasons",
+              "nativeQueryRef": "Main reasons",
+              "displayName": "Main reasons"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "BadPackages"
+                  }
+                },
+                "Property": "date"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {},
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Newest first'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0B0B0B'"
+                    }
+                  }
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

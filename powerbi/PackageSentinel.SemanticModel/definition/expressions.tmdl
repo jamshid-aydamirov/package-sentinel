@@ -1,0 +1,1 @@
+expression DataFolder = "C:\package-sentinel\powerbi\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]

@@ -1,0 +1,26 @@
+table Scorecard
+
+	column signal
+		dataType: string
+		summarizeBy: none
+		sourceColumn: signal
+
+	column bucket_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: bucket_name
+
+	column points
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: points
+
+	partition Scorecard = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\scorecard.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"signal", type text}, {"bucket_name", type text}, {"points", Int64.Type}}, "en-US")
+				in
+					Typed

@@ -1,0 +1,25 @@
+name: package_sentinel
+version: "1.0.0"
+profile: package_sentinel
+model-paths: [models]
+macro-paths: [macros]
+test-paths: [tests]
+target-path: target
+clean-targets: [target, logs]
+flags:
+  send_anonymous_usage_stats: false
+
+vars:
+  # Packages created from this date are scored. Earlier history feeds the owner and name facts.
+  score_from: "2024-12-01"
+  # The score uses only what is known this many minutes after the first upload.
+  decision_minutes: 10
+  # A name must be at least this popular to be worth imitating.
+  popular_rank: 5000
+
+models:
+  package_sentinel:
+    +materialized: table
+    staging: { +schema: staging }
+    intermediate: { +schema: intermediate }
+    marts: { +schema: marts }

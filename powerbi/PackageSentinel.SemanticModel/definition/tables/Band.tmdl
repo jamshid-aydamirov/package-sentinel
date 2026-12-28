@@ -1,0 +1,19 @@
+table Band
+
+	column Band
+		dataType: string
+		summarizeBy: none
+		sortByColumn: Order
+		isNameInferred
+		sourceColumn: [Band]
+
+	column Order
+		dataType: int64
+		summarizeBy: none
+		isHidden
+		isNameInferred
+		sourceColumn: [Order]
+
+	partition Band = calculated
+		mode: import
+		source = DATATABLE("Band", STRING, "Order", INTEGER, {{"critical", 1}, {"high", 2}, {"elevated", 3}, {"low", 4}, {"not in test", 5}})
